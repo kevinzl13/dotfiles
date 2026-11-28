@@ -1,0 +1,396 @@
+# Get editor completions based on the config schema
+"$schema" = "https://starship.rs/config-schema.json"
+
+# ====================================
+# CONFIGURACIÓN GENERAL
+# ====================================
+add_newline = true
+palette = "dracula"
+
+# ====================================
+# PROMPT MULTILÍNEA
+# ====================================
+format = """
+$os\
+$username\
+$hostname\
+$localip\
+$directory\
+$package\
+$nodejs\
+$c\
+$cpp\
+$rust\
+$golang\
+$php\
+$java\
+$python\
+$lua\
+$docker_context\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$git_metrics\
+$line_break\
+$character"""
+
+# ====================================
+# PALETA DRACULA
+# ====================================
+[palettes.dracula]
+color_fg0 = "#f8f8f2"
+color_bg1 = "#282a36"
+color_bg3 = "#44475a"
+color_blue = "#bd93f9"
+color_aqua = "#8be9fd"
+color_green = "#50fa7b"
+color_orange = "#ffb86c"
+color_purple = "#ff79c6"
+color_red = "#ff5555"
+color_rosa = "#ff92df"
+color_yellow = "#f1fa8c"
+
+# ====================================
+# OS
+# ====================================
+[os]
+disabled = false
+style = "fg:color_fg0"
+
+[os.symbols]
+Alpaquita = " "
+Alpine = " "
+AlmaLinux = " "
+Amazon = " "
+Android = " "
+Arch = " "
+Artix = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = "󰛓 "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Illumos = "󰈸 "
+Kali = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+OpenBSD = "󰈺 "
+openSUSE = " "
+OracleLinux = "󰌷 "
+Pop = " "
+Raspbian = " "
+Redhat = " "
+RedHatEnterprise = " "
+RockyLinux = " "
+Redox = "󰀘 "
+Solus = "󰠳 "
+SUSE = " "
+Ubuntu = " "
+Unknown = " "
+Void = " "
+Windows = "󰍲 "
+
+# ====================================
+# USERNAME
+# ====================================
+[username]
+show_always = true
+style_user = "fg:color_fg0"
+style_root = "fg:color_red"
+format = "[ $user]($style)"
+
+# ====================================
+# HOSTNAME
+# ====================================
+[hostname]
+ssh_only = false
+format = "[$ssh_symbol](bold fg:color_blue)  [$hostname](bold fg:color_red) "
+trim_at = ".companyname.com"
+disabled = false
+
+# ====================================
+# LOCAL IP
+# ====================================
+[localip]
+ssh_only = false
+format = "󰈀[ $localipv4](bold fg:color_aqua)"
+disabled = false
+
+# ====================================
+# DIRECTORY
+# ====================================
+[directory]
+style = "fg:color_aqua bold"
+format = "[ $path ]($style)[$read_only]($read_only_style) "
+
+read_only = "  "
+read_only_style = "fg:color_red"
+
+truncation_length = 2
+truncation_symbol = "󰉓 "
+truncate_to_repo = false
+
+home_symbol = "~"
+use_os_path_sep = true
+
+[directory.substitutions]
+"Desktop" = "  "
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Video" = " "
+"Developer" = "󰲋 "
+
+"Escritorio" = " "
+"Documentos" = "󰈙 "
+"Descargas" = " "
+"Música" = "󰝚 "
+"Imágenes" = " "
+"Videos" = " "
+"Desarrollo" = "󰲋 "
+
+# ====================================
+# PACKAGE
+# ====================================
+[package]
+symbol = "󰏗 "
+format = "via [$symbol$version]($style) "
+style = "fg:color_purple bold"
+disabled = false
+
+# ====================================
+# NODEJS
+# ====================================
+[nodejs]
+symbol = " "
+format = "via [$symbol($version)]($style) "
+version_format = "v${raw}"
+detect_extensions = ["js", "mjs", "cjs", "ts", "mts", "cts"]
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+detect_folders = ["node_modules"]
+style = "fg:color_green bold"
+disabled = false
+
+# ====================================
+# C
+# ====================================
+[c]
+symbol = " "
+format = "via [$symbol($version(-$name))]($style) "
+version_format = "v${raw}"
+detect_extensions = ["c", "h"]
+detect_files = []
+detect_folders = []
+commands = [["cc", "--version"], ["gcc", "--version"], ["clang", "--version"]]
+style = "fg:color_orange bold"
+disabled = false
+
+# ====================================
+# C++
+# ====================================
+[cpp]
+symbol = " "
+format = "via [$symbol($version)]($style) "
+version_format = "v${raw}"
+detect_extensions = ["cpp", "cc", "cxx", "c++", "hpp", "hh", "hxx", "h++", "tcc"]
+detect_files = []
+detect_folders = []
+commands = [["c++", "--version"], ["g++", "--version"], ["clang++", "--version"]]
+style = "fg:color_orange bold"
+disabled = false
+
+# ====================================
+# RUST
+# ====================================
+[rust]
+symbol = " "
+format = "via [$symbol($version)]($style) "
+version_format = "v${raw}"
+detect_extensions = ["rs"]
+detect_files = ["Cargo.toml"]
+detect_folders = []
+style = "fg:color_orange bold"
+disabled = false
+
+# ====================================
+# GO
+# ====================================
+[golang]
+symbol = " "
+format = "via [$symbol($version)]($style) "
+version_format = "v${raw}"
+detect_extensions = ["go"]
+detect_files = ["go.mod", "go.sum", "go.work", "glide.yaml", "Gopkg.yml", "Gopkg.lock", ".go-version"]
+detect_folders = ["Godeps"]
+style = "fg:color_aqua bold"
+disabled = false
+
+# ====================================
+# PHP
+# ====================================
+[php]
+symbol = " "
+format = "via [$symbol($version)]($style) "
+version_format = "v${raw}"
+detect_extensions = ["php"]
+detect_files = ["composer.json", ".php-version"]
+detect_folders = []
+style = "fg:color_blue bold"
+disabled = false
+
+# ====================================
+# JAVA
+# ====================================
+[java]
+symbol = " "
+format = "via [$symbol($version)]($style) "
+version_format = "v${raw}"
+detect_extensions = ["java", "class", "gradle", "jar", "cljs", "cljc"]
+detect_files = ["pom.xml", "build.gradle.kts", "build.sbt", ".java-version", "deps.edn", "project.clj", "build.boot", ".sdkmanrc"]
+detect_folders = []
+style = "fg:color_red bold"
+disabled = false
+
+# ====================================
+# PYTHON
+# ====================================
+[python]
+symbol = " "
+format = "via [$symbol($version $virtualenv)]($style) "
+version_format = "v${raw}"
+style = "fg:color_yellow bold"
+pyenv_version_name = false
+pyenv_prefix = "pyenv"
+python_binary = ["python", "python3", "python2"]
+detect_extensions = ["py", "ipynb"]
+detect_files = [".python-version", "Pipfile", "__init__.py", "pyproject.toml", "requirements.txt", "setup.py", "tox.ini"]
+detect_folders = []
+disabled = false
+
+# ====================================
+# LUA
+# ====================================
+[lua]
+symbol = " "
+format = "via [$symbol($version)]($style) "
+version_format = "v${raw}"
+detect_extensions = ["lua"]
+detect_files = [".lua-version"]
+detect_folders = []
+lua_binary = "lua"
+style = "fg:color_blue bold"
+disabled = false
+
+# ====================================
+# DOCKER CONTEXT
+# ====================================
+[docker_context]
+symbol = " "
+format = "via [$symbol$context]($style) "
+only_with_files = true
+detect_extensions = []
+detect_files = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
+detect_folders = []
+style = "fg:color_aqua bold"
+disabled = false
+
+# ====================================
+# GIT BRANCH
+# ====================================
+[git_branch]
+always_show_remote = false
+format = "on [$symbol$branch(:$remote_branch)]($style) "
+symbol = " "
+style = "fg:color_purple bold"
+truncation_length = 63
+truncation_symbol = "…"
+only_attached = false
+ignore_branches = []
+disabled = false
+
+# ====================================
+# GIT COMMIT
+# ====================================
+[git_commit]
+commit_hash_length = 7
+format = "[($hash$tag)]($style) "
+style = "fg:color_green bold"
+only_detached = false
+tag_disabled = false
+tag_max_candidates = 0
+tag_symbol = "  "
+disabled = false
+
+# ====================================
+# GIT STATE
+# ====================================
+[git_state]
+rebase = "REBASING"
+merge = "MERGING"
+revert = "REVERTING"
+cherry_pick = "CHERRY-PICKING"
+bisect = "BISECTING"
+am = "AM"
+am_or_rebase = "AM/REBASE"
+style = "fg:color_yellow bold"
+format = '\([$state $progress_current/$progress_total]($style)\) '
+disabled = false
+
+# ====================================
+# GIT STATUS
+# ====================================
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "="
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
+up_to_date = ""
+untracked = "?"
+stashed = "$"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+typechanged = ""
+style = "fg:color_red bold"
+ignore_submodules = false
+disabled = false
+windows_starship = ""
+
+# ====================================
+# GIT METRICS
+# ====================================
+[git_metrics]
+added_style = "fg:color_green bold"
+deleted_style = "fg:color_red bold"
+only_nonzero_diffs = true
+format = "([+$added]($added_style))([-$deleted]($deleted_style) )"
+ignore_submodules = false
+disabled = true
+
+# ====================================
+# CHARACTER
+# ====================================
+[character]
+disabled = false
+success_symbol = "[](bold fg:color_green)"
+error_symbol = "[](bold fg:color_red)"
+vimcmd_symbol = "[](bold fg:color_red)"
+vimcmd_replace_one_symbol = "[](bold fg:color_purple)"
+vimcmd_replace_symbol = "[](bold fg:color_purple)"
+vimcmd_visual_symbol = "[](bold fg:color_yellow)"

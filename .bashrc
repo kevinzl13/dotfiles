@@ -171,3 +171,13 @@ export VCPKG_ROOT="$HOME/vcpkg"
 export PATH="$VCPKG_ROOT:$PATH"
 export VCPKG_DISABLE_METRICS=1
 export VCPKG_DEFAULT_TRIPLET=x64-linux
+
+# alias docker
+# Solo corriendo
+alias dps='docker ps --format="ID:\t{{.ID}}\nName:\t{{.Names}}\nImage:\t{{.Image}}\nPorts:\t{{.Ports}}\nStatus:\t{{.Status}}\nNetwork:\t{{.Networks}}\n----------"'
+
+# Todos (corriendo + parados)
+alias dpsa='docker ps -a --format="ID:\t{{.ID}}\nName:\t{{.Names}}\nImage:\t{{.Image}}\nPorts:\t{{.Ports}}\nStatus:\t{{.Status}}\nNetwork:\t{{.Networks}}\n--------"'
+
+# Solo parados (exited)
+alias dpsstop='docker ps -a --filter status=exited --format="ID:\t{{.ID}}\nName:\t{{.Names}}\nImage:\t{{.Image}}\nPorts:\t{{.Ports}}\nStatus:\t{{.Status}}\nNetwork:\t{{.Networks}}\n--------"'
